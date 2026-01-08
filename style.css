@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+}
+@font-face {
+  font-family: "Amiri";
+  src: url("font/Amiri-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Amiri Bold */
+@font-face {
+  font-family: "Amiri";
+  src: url("font/Amiri-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Amiri Italic */
+@font-face {
+  font-family: "Amiri";
+  src: url("font/Amiri-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Amiri Bold Italic */
+@font-face {
+  font-family: "Amiri";
+  src: url("font/Amiri-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at bottom, #0a1a33, #020b18);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: "Amiri";
+}
+
+/* ⭐ النجوم */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 40% 70%, white, transparent),
+    radial-gradient(1px 1px at 60% 20%, white, transparent),
+    radial-gradient(1px 1px at 80% 50%, white, transparent),
+    radial-gradient(1px 1px at 30% 80%, white, transparent),
+    radial-gradient(1px 1px at 70% 90%, white, transparent);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.7;
+  animation: moveStars 60s linear infinite;
+}
+
+/* حركة بسيطة للنجوم */
+@keyframes moveStars {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -1000px 1000px;
+  }
+}
+
+/* 💙 القلب */
+/* 💙 القلب */
+.heart {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  background: #1e90ff;
+  transform: rotate(-45deg);
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(30, 144, 255, 0.8);
+  transition: transform 0.2s ease;
+  z-index: 2; /* القلب */
+  user-select: none; /* منع تحديد النص أو العنصر عند الضغط */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: #1e90ff;
+  border-radius: 50%;
+}
+
+.heart:before {
+  top: -60px;
+  left: 0;
+}
+
+.heart:after {
+  left: 60px;
+  top: 0;
+}
+
+.heart:active {
+  transform: rotate(-45deg) scale(0.9);
+}
+
+.heart:active {
+  box-shadow: 0 0 50px rgba(30, 144, 255, 1);
+}
+/* 💬 الرسائل */
+.message {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-size: 18px;
+  opacity: 0;
+  transform: translate(-50%, 40px) scale(0.95);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 10; /* دايمًا قدّام القلب */
+  pointer-events: none;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+  font-family: "Amiri";
+  white-space: pre-line;
+  text-align: center;
+}
+/* للموبايل */
+@media (max-width: 600px) {
+  .message {
+    font-size: 20px; /* تكبير الخط */
+    padding: 20px 10px; /* تكبير البوكس عمودي وأفقي */
+    width: 62%; /* عشان البوكس مش يطلع بره الشاشة */
+    border-radius: 16px; /* البوكس أكبر ومستدير أكتر */
+    word-wrap: break-word;
+  }
+}
+/* لما تظهر */
+.message.show {
+  opacity: 1;
+}
+
+/* لما تقع */
+.message.fall {
+  opacity: 0;
+  transition: transform 2.5s ease, opacity 2.5s ease; /* أبطأ وأنعم */
+}
+.message.fall {
+  transform: translate(-50%, 600px) scale(0.5) rotate(20deg);
+}
+/* تأثير الوميض على الرسائل */
+@keyframes messageGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+  }
+}
+.message {
+  animation: messageGlow 3s infinite;
+}
+.click {
+  position: absolute;
+  top: 20px;
+  right: 5%;
+  text-align: center;
+  z-index: 5;
+  animation: bounce 4s infinite;
+}
+
+.click img {
+  width: 150px;
+  display: block;
+  margin: 0 auto;
+}
+
+.speech-bubble {
+  position: absolute;
+  bottom: 65%; /* تعديل الارتفاع حسب وضع القط */
+  left: -155px; /* تبعد عن القط ناحية الشمال */
+  transform: translateY(50%); /* لضبط الوسط عموديًا مع القط */
+  background: rgba(30, 144, 255, 0.9);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 15px;
+  font-size: 18px;
+  max-width: 220px;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 10;
+  opacity: 1; /* نظهرها مباشرة */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* مثلث يشير للقط */
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 99%; /* حط المثلث على جنب الفقاعة ناحية القط */
+  top: 50%;
+  transform: translateY(-50%); /* لضبط الوسط عموديًا */
+  border-width: 10px;
+  border-style: solid;
+  border-color: transparent transparent transparent rgba(30, 144, 255, 0.9);
+}
+
+/* حركة bouncing بسيطة */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
